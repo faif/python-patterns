@@ -31,6 +31,10 @@ graph LR
 | [pool](patterns/creational/pool.py) | preinstantiate and maintain a group of instances of the same type |
 | [prototype](patterns/creational/prototype.py) | use a factory and clones of a prototype for new instances (if instantiation is expensive) |
 
+Run it now, within your browser:
+
+https://env.now/bash+python/gh/faif/python-patterns?entrypoint=bootup.run
+
 ## Structural Patterns
 
 > Patterns that define **how classes and objects are composed** to form larger, flexible structures.

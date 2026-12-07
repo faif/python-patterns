@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+
+# Run the upstream Factory Method example with visible doctest output.
+exec python3 -m doctest -v patterns/creational/factory.py
