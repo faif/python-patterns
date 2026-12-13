@@ -1,3 +1,6 @@
+from collections import deque
+
+
 class GraphSearch:
     """Graph search emulation in python, from source
     http://www.python.org/doc/essays/graphs/
@@ -56,41 +59,33 @@ class GraphSearch:
 
     def find_shortest_path_bfs(self, start: str, end: str) -> list[str] | None:
         """
-        Finds the shortest path between two nodes in a graph using breadth-first search.
+        Return a shortest path from start to end, or None if end is unreachable.
 
-        :param start: The node to start from.
-        :type start: str or int
-        :param end: The node to find the shortest path to.
-            :type end: str or int
-
-            :returns queue_path_to_end, dist_to[end]: A list of nodes
-        representing the shortest path from `start` to `end`, and a dictionary
-        mapping each node in the graph (except for `start`) with its distance from it
-        (in terms of hops). If no such path exists, returns an empty list and an empty
-        dictionary instead.
+        >>> GraphSearch({}).find_shortest_path_bfs("A", "A")
+        ['A']
+        >>> graph = {"A": ["B", "C"], "B": ["D"], "C": ["D"]}
+        >>> GraphSearch(graph).find_shortest_path_bfs("A", "D")
+        ['A', 'B', 'D']
         """
-        queue: list[str] = [start]
-        dist_to: dict[str, int] = {start: 0}
-        edge_to: dict[str, str] = {}
-
         if start == end:
-            return queue
+            return [start]
 
-        while len(queue):
-            value = queue.pop(0)
+        queue = deque([start])
+        # The first predecessor recorded for each node gives a shortest path.
+        edge_to = {start: start}
+        while queue:
+            value = queue.popleft()
             for node in self.graph.get(value, []):
-                if node not in dist_to.keys():
-                    edge_to[node] = value
-                    dist_to[node] = dist_to[value] + 1
-                    queue.append(node)
-                    if end in edge_to.keys():
-                        path: list[str] = []
-                        node = end
-                        while dist_to[node] != 0:
-                            path.insert(0, node)
-                            node = edge_to[node]
-                        path.insert(0, start)
-                        return path
+                if node in edge_to:
+                    continue
+                edge_to[node] = value
+                if node == end:
+                    path = [end]
+                    while path[-1] != start:
+                        path.append(edge_to[path[-1]])
+                    path.reverse()
+                    return path
+                queue.append(node)
         return None
 
 
