@@ -31,3 +31,25 @@ def test_one_data_change_notifies_each_observer_once(observable):
         assert mocked_update.call_count == 0
         observable.data = 10
         assert mocked_update.call_count == 1
+
+
+def test_observer_detaching_itself_does_not_skip_the_next_observer(observable):
+    calls = []
+
+    class OneShotViewer:
+        def update(self, subject):
+            calls.append("one-shot")
+            subject.detach(self)
+
+    class RecordingViewer:
+        def update(self, subject):
+            calls.append("recording")
+
+    observable.attach(OneShotViewer())
+    observable.attach(RecordingViewer())
+
+    observable.data = 10
+    assert calls == ["one-shot", "recording"]
+
+    observable.data = 20
+    assert calls == ["one-shot", "recording", "recording"]

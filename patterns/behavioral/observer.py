@@ -60,7 +60,9 @@ class Subject:
         """
         Notify all attached observers by calling their update method.
         """
-        for observer in self._observers:
+        # Iterate over a copy so an observer may detach itself (or another
+        # observer) from its update method without skipping the next one.
+        for observer in list(self._observers):
             observer.update(self)
 
 

@@ -23,7 +23,9 @@ class Provider:
 
     def update(self) -> None:
         for msg in self.msg_queue:
-            for sub in self.subscribers.get(msg, []):
+            # Copy the list so a subscriber may unsubscribe while handling
+            # the message without the next subscriber missing it.
+            for sub in list(self.subscribers.get(msg, [])):
                 sub.run(msg)
         self.msg_queue = []
 
