@@ -18,3 +18,11 @@ def test_card_attribute_persistence_and_pool_clear():
     Card._pool.clear()
     c3 = Card("A", "s")
     assert not hasattr(c3, "temp")
+
+
+def test_distinct_cards_with_concatenated_equal_keys():
+    Card._pool.clear()
+    first = Card("1", "23")
+    second = Card("12", "3")
+    assert first is not second
+    assert (second.value, second.suit) == ("12", "3")
