@@ -37,7 +37,9 @@ class Card:
     # Could be a simple dict.
     # With WeakValueDictionary garbage collection can reclaim the object
     # when there are no other references to it.
-    _pool: weakref.WeakValueDictionary[tuple[str, str], "Card"] = weakref.WeakValueDictionary()
+    _pool: weakref.WeakValueDictionary[tuple[str, str], "Card"] = (
+        weakref.WeakValueDictionary()
+    )
 
     def __new__(cls, value: str, suit: str) -> "Card":
         # If the object exists in the pool - just return it
