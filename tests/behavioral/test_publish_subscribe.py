@@ -67,3 +67,28 @@ class TestProvider:
             mock_subscriber1_run.assert_has_calls(expected_sub1_calls)
             expected_sub2_calls = [call("sub 2 msg 1"), call("sub 2 msg 2")]
             mock_subscriber2_run.assert_has_calls(expected_sub2_calls)
+
+    def test_subscriber_unsubscribing_during_update_does_not_skip_the_next(cls):
+        received = []
+
+        class OneShotSubscriber(Subscriber):
+            def run(self, msg):
+                received.append(self.name)
+                self.unsubscribe(msg)
+
+        class RecordingSubscriber(Subscriber):
+            def run(self, msg):
+                received.append(self.name)
+
+        pro = Provider()
+        pub = Publisher(pro)
+        OneShotSubscriber("one-shot", pro).subscribe("news")
+        RecordingSubscriber("recording", pro).subscribe("news")
+
+        pub.publish("news")
+        pro.update()
+        assert received == ["one-shot", "recording"]
+
+        pub.publish("news")
+        pro.update()
+        assert received == ["one-shot", "recording", "recording"]
