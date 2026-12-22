@@ -96,7 +96,7 @@ graph LR
 |                [iterator](patterns/behavioral/iterator.py)                | traverse a container and access the container's elements                                                     |
 |       [iterator](patterns/behavioral/iterator_alt.py) (alt. impl.)        | traverse a container and access the container's elements                                                     |
 |                [mediator](patterns/behavioral/mediator.py)                | an object that knows how to connect other objects and act as a proxy                                         |
-|                 [memento](patterns/behavioral/memento.py)                 | generate an opaque token that can be used to go back to a previous state                                     |
+|                 [memento](patterns/behavioral/memento.py)                 | capture object state and restore it repeatedly from a snapshot                                               |
 |                [observer](patterns/behavioral/observer.py)                | provide a callback for notification of events/changes to data                                                |
 |       [publish_subscribe](patterns/behavioral/publish_subscribe.py)       | a source syndicates events/data to 0+ registered listeners                                                   |
 |                [registry](patterns/behavioral/registry.py)                | keep track of all subclasses of a given class                                                                |
