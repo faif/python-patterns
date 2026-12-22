@@ -11,11 +11,26 @@ from typing import Any
 
 
 def memento(obj: Any, deep: bool = False) -> Callable:
+    """Return a function that restores the saved state.
+
+    A deep snapshot stays independent of edits made after each restore.
+
+    >>> from types import SimpleNamespace
+    >>> obj = SimpleNamespace(items=[1])
+    >>> restore = memento(obj, deep=True)
+    >>> obj.items.append(2)
+    >>> restore()
+    >>> obj.items.append(3)
+    >>> restore()
+    >>> obj.items
+    [1]
+    """
     state = deepcopy(obj.__dict__) if deep else copy(obj.__dict__)
 
     def restore() -> None:
+        restored = deepcopy(state) if deep else state
         obj.__dict__.clear()
-        obj.__dict__.update(state)
+        obj.__dict__.update(restored)
 
     return restore
 
