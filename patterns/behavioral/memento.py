@@ -14,8 +14,9 @@ def memento(obj: Any, deep: bool = False) -> Callable:
     state = deepcopy(obj.__dict__) if deep else copy(obj.__dict__)
 
     def restore() -> None:
+        restored = deepcopy(state) if deep else state
         obj.__dict__.clear()
-        obj.__dict__.update(state)
+        obj.__dict__.update(restored)
 
     return restore
 
