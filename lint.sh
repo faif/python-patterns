@@ -18,7 +18,7 @@ venv_bin="${venv_dir}/bin"
 PIPENV_IGNORE_VIRTUALENVS=1 \
     PIPENV_VENV_IN_PROJECT=1 \
     "${venv_bin}/pipenv" sync --dev
-"${venv_python}" -m pip install --no-build-isolation --no-deps -e "${project_dir}"
+"${venv_python}" -m pip install --no-deps -e "${project_dir}"
 
 source_dir="${project_dir}/patterns"
 tests_dir="${project_dir}/tests"
