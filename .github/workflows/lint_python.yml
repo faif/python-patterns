@@ -56,7 +56,7 @@ jobs:
           python -m pip install pipenv
           pipenv requirements --dev > "${RUNNER_TEMP}/requirements-dev.txt"
           python -m pip install -r "${RUNNER_TEMP}/requirements-dev.txt"
-          python -m pip install --no-build-isolation --no-deps -e .
+          python -m pip install --no-deps -e .
 
       - name: Run tests
         run: python -m pytest tests patterns
