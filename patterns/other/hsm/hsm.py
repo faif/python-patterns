@@ -34,12 +34,13 @@ class HierachicalStateMachine:
             "suspect": self._suspect_state,
             "failed": self._failed_state,
         }
+        # Handler names, looked up on the current state when a message arrives.
         self.message_types = {
-            "fault trigger": self._current_state.on_fault_trigger,
-            "switchover": self._current_state.on_switchover,
-            "diagnostics passed": self._current_state.on_diagnostics_passed,
-            "diagnostics failed": self._current_state.on_diagnostics_failed,
-            "operator inservice": self._current_state.on_operator_inservice,
+            "fault trigger": "on_fault_trigger",
+            "switchover": "on_switchover",
+            "diagnostics passed": "on_diagnostics_passed",
+            "diagnostics failed": "on_diagnostics_failed",
+            "operator inservice": "on_operator_inservice",
         }
 
     def _next_state(self, state):
@@ -80,7 +81,7 @@ class HierachicalStateMachine:
 
     def on_message(self, message_type):  # message ignored
         if message_type in self.message_types.keys():
-            self.message_types[message_type]()
+            getattr(self._current_state, self.message_types[message_type])()
         else:
             raise UnsupportedMessageType
 
@@ -125,12 +126,12 @@ class Active(Inservice):
         self._hsm = HierachicalStateMachine
 
     def on_fault_trigger(self):
-        super().perform_switchover()
+        self._hsm._perform_switchover()
         super().on_fault_trigger()
 
     def on_switchover(self):
-        self._hsm.on_switchover()  # message ignored
-        self._hsm.next_state("standby")
+        super().on_switchover()  # message ignored
+        self._hsm._next_state("standby")
 
 
 class Standby(Inservice):
@@ -147,9 +148,9 @@ class OutOfService(Unit):
         self._hsm = HierachicalStateMachine
 
     def on_operator_inservice(self):
-        self._hsm.on_switchover()  # message ignored
-        self._hsm.send_operator_inservice_response()
-        self._hsm.next_state("suspect")
+        self._hsm._send_diagnostics_request()
+        self._hsm._send_operator_inservice_response()
+        self._hsm._next_state("suspect")
 
 
 class Suspect(OutOfService):
@@ -157,16 +158,16 @@ class Suspect(OutOfService):
         self._hsm = HierachicalStateMachine
 
     def on_diagnostics_failed(self):
-        super().send_diagnostics_failure_report()
-        super().next_state("failed")
+        self._hsm._send_diagnostics_failure_report()
+        self._hsm._next_state("failed")
 
     def on_diagnostics_passed(self):
-        super().send_diagnostics_pass_report()
-        super().clear_alarm()  # loss of redundancy alarm
-        super().next_state("standby")
+        self._hsm._send_diagnostics_pass_report()
+        self._hsm._clear_alarm()  # loss of redundancy alarm
+        self._hsm._next_state("standby")
 
     def on_operator_inservice(self):
-        super().abort_diagnostics()
+        self._hsm._abort_diagnostics()
         super().on_operator_inservice()  # message ignored
 
 
