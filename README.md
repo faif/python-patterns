@@ -92,7 +92,7 @@ graph LR
 |                 [catalog](patterns/behavioral/catalog.py)                 | general methods will call different specialized methods based on construction parameter                      |
 |         [chaining_method](patterns/behavioral/chaining_method.py)         | continue callback next object method                                                                         |
 |                 [command](patterns/behavioral/command.py)                 | bundle a command and arguments to call later                                                                 |
-|                [iterator](patterns/behavioral/iterator.py)                | traverse a container and access the container's elements                                                     |
+|                [iterator](patterns/behavioral/iterator.py)                | yield values one at a time from a generator                                                                  |
 |       [iterator](patterns/behavioral/iterator_alt.py) (alt. impl.)        | traverse a container and access the container's elements                                                     |
 |                [mediator](patterns/behavioral/mediator.py)                | an object that knows how to connect other objects and act as a proxy                                         |
 |                 [memento](patterns/behavioral/memento.py)                 | generate an opaque token that can be used to go back to a previous state                                     |
